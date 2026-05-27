@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafos</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-image: url(imagenes/4f4af51370e5b1a100da83687f144f32.jpg);
+        }
+
+        /* BANNER */
+        .banner{
+            background: linear-gradient(to right, #0d47a1, #42a5f5);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .banner h1{
+            color: white;
+            font-size: 45px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            letter-spacing: 5px;
+        }
+
+        /* MENU */
+        nav{
+            background-color: #0d48a1ad;
+            padding: 15px;
+        }
+
+        nav ul{
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+        }
+
+        nav ul li{
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li:hover{
+            color: #90caf9;
+        }
+
+        /* CONTENIDO */
+        .contenedor{
+            padding: 30px;
+            text-align: center;
+        }
+
+        .seccion{
+            display: none;
+        }
+
+        .activa{
+            display: block;
+        }
+
+        h1{
+            color: #0d47a1;
+            margin-bottom: 20px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        p{
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* BOTONES TIPOS */
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .tipo-btn{
+            padding: 25px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .tipo-btn:hover{
+            background-color: #1565c0;
+        }
+
+        .volver{
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* CUESTIONARIO */
+        .pregunta{
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 700px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .respuesta{
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            border: none;
+            border-radius: 8px;
+            background-color: #64b5f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        .respuesta:hover{
+            background-color: #42a5f5;
+        }
+
+        .correcta{
+            background-color: green !important;
+        }
+
+        .incorrecta{
+            background-color: red !important;
+        }
+
+        @media(max-width:700px){
+            .grid{
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+          /* PREGUNTAS */
+
+        .pregunta{
+            background:white;
+            padding:20px;
+            margin:20px auto;
+            border-radius:10px;
+            max-width:700px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .respuesta{
+            display:block;
+            margin:10px auto;
+            padding:10px;
+            width:80%;
+            border:none;
+            border-radius:8px;
+            background-color:#64b5f6;
+            color:white;
+            cursor:pointer;
+        }
+
+        .respuesta:hover{
+            background-color:#42a5f5;
+        }
+
+        .correcta{
+            background-color:green !important;
+        }
+
+        .incorrecta{
+            background-color:red !important;
+        }
+
+        @media(max-width:700px){
+
+            nav ul{
+                gap:20px;
+                flex-wrap:wrap;
+            }
+
+            .grid{
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BANNER -->
+    <div class="banner">
+        <h1>GRAFOS</h1>
+    </div>
+
+    <!-- MENU -->
+    <nav>
+        <ul>
+            <li onclick="mostrar('introduccion')">Introducción</li>
+            <li onclick="mostrar('tipos')">Tipos</li>
+            <li onclick="mostrar('cuestionario')">Cuestionario</li>
+            <li onclick="mostrar('ejercicio')">Ejercicio</li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+
+        <div id="introduccion" class="seccion activa">
+
+    <div style="
+        background-color: white;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    ">
+
+        <h1>¿Qué es un grafo?</h1>
+
+        <p style="text-align: left;">
+            Es una estructura matemática que se utiliza para representar relaciones entre objetos. <br>
+            Formados por:<br>
+            Vértices o nodos (círculos) :Son los puntos que representan objetos, lugares o personas.<br>
+            Aristas: son las líneas que unen esos puntos y muestran que existe una conexión entre ellos.<br>
+        </p>
+
+        <img 
+            src="imagenes/grafo.jpg" 
+            alt="Grafo"
+            width="400"
+            style="
+                margin-top: 20px;
+                border-radius: 15px;
+            "
+        >
+
+    </div>
+
+</div>
+        <!-- TIPOS -->
+        <div id="tipos" class="seccion">
+
+            <div id="botonesTipos" class="grid">
+
+                <button class="tipo-btn" onclick="verTipo(1)">Grafo Simple</button>
+                <button class="tipo-btn" onclick="verTipo(2)">Multigrafo</button>
+                <button class="tipo-btn" onclick="verTipo(3)">Pseudografo</button>
+                <button class="tipo-btn" onclick="verTipo(4)">Grafo Ponderado</button>
+                <button class="tipo-btn" onclick="verTipo(5)">Grafo Dirigido</button>
+                <button class="tipo-btn" onclick="verTipo(6)">Grafo No Dirigido</button>
+                <button class="tipo-btn" onclick="verTipo(7)">Grafo Completo</button>
+                <button class="tipo-btn" onclick="verTipo(8)">Grafo Regular</button>
+                <button class="tipo-btn" onclick="verTipo(9)">Grafo Complementarios</button>
+                <button class="tipo-btn" onclick="verTipo(10)">Grafo Bipartito</button>
+                <button class="tipo-btn" onclick="verTipo(11)">Grafo Bipartito Completo</button>
+                <button class="tipo-btn" onclick="verTipo(12)">Grafo Conexo</button>
+
+            </div>
+
+            <div id="detalleTipo"></div>
+
+        </div>
+
+        <!-- CUESTIONARIO -->
+        <div id="cuestionario" class="seccion">
+
+            <h1>Cuestionario</h1>
+
+            <!-- PREGUNTA 1 -->
+            <div class="pregunta">
+                <h3>1. ¿Qué forma un grafo?</h3>
+
+                <button class="respuesta" onclick="incorrecta(this)">Solo números</button>
+                <button class="respuesta" onclick="correcta(this)">Nodos y aristas</button>
+                <button class="respuesta" onclick="incorrecta(this)">Triángulos</button>
+            </div>
+
+            <!-- PREGUNTA 2 -->
+            <div class="pregunta">
+                <h3>2. ¿Cómo también se les llama a los vértices?</h3>
+
+                <button class="respuesta" onclick="correcta(this)">Nodos</button>
+                <button class="respuesta" onclick="incorrecta(this)">Caminos</button>
+                <button class="respuesta" onclick="incorrecta(this)">Puentes</button>
+            </div>
+
+            <!-- PREGUNTA 3 -->
+            <div class="pregunta">
+                <h3>3. ¿Qué conecta las aristas?</h3>
+
+                <button class="respuesta" onclick="correcta(this)">Los nodos</button>
+                <button class="respuesta" onclick="incorrecta(this)">Las tablas</button>
+                <button class="respuesta" onclick="incorrecta(this)">Los colores</button>
+            </div>
+
+            <!-- PREGUNTA 4 -->
+            <div class="pregunta">
+                <h3>4. ¿Qué tipo de grafo tiene dirección?</h3>
+
+                <button class="respuesta" onclick="incorrecta(this)">Grafo simple</button>
+                <button class="respuesta" onclick="correcta(this)">Grafo dirigido</button>
+                <button class="respuesta" onclick="incorrecta(this)">Árbol</button>
+            </div>
+
+            <!-- PREGUNTA 5 -->
+            <div class="pregunta">
+                <h3>5. ¿En dónde se usan los grafos?</h3>
+
+                <button class="respuesta" onclick="incorrecta(this)">Solo en matemáticas</button>
+                <button class="respuesta" onclick="correcta(this)">Redes y videojuegos</button>
+                <button class="respuesta" onclick="incorrecta(this)">Solo en dibujos</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // CAMBIAR SECCIONES
+        function mostrar(id){
+
+            let secciones = document.querySelectorAll(".seccion");
+
+            secciones.forEach(sec => {
+                sec.classList.remove("activa");
+            });
+
+            document.getElementById(id).classList.add("activa");
+        }
+
+        // TEXTOS DE LOS TIPOS
+        const textos = {
+
+            1: "Un grafo simple es el tipo de grafo más básico y restrictivo. Para serlo, debe cumplir obligatoriamente dos condiciones:<br>1.Sin lazos bucles: Ninguna arista puede conectar un vértice consigo mismo.<br>2.Sin aristas múltiples paralelas: Solo puede haber, como máximo, una sola arista conectando a un mismo par de vértices.",
+            2: "Un multigrafo es un tipo de grafo en el que pueden existir varias conexiones entre los mismos nodos.<br>A diferencia de un grafo simple, aquí dos vértices pueden estar unidos por más de una arista.<br>Esto se utiliza para representar diferentes relaciones o caminos entre los mismos elementos.",
+            3: "Un pseudografo es un grafo sin reglas que permite bucles (líneas que salen de un punto y regresan a sí mismo) y aristas múltiples (más de una línea conectando los mismos dos puntos).",
+            4: "Un grafo ponderado (también conocido como grafo con pesos) es un tipo de grafo en el que cada arista (la línea que une dos nodos) tiene asignado un valor numérico llamado peso, costo o ponderación",
+            5: "un grafo dirigido es una red donde las conexiones son de un solo sentido.<br>Los puntos están unidos por flechas, no por líneas simples. Si hay una flecha de A a B, puedes ir de A hacia B, pero no al revés (a menos que haya otra flecha de regreso).",
+            6: "Un grafo no dirigido es un par ordenado G=(V,E)  donde:<br>V es un conjunto de vértices o nodos.<br>E es un conjunto de pares no ordenados de vértices llamados aristas o lados.<br>En este tipo de grafo, las conexiones no tienen dirección específica, por lo que pueden recorrerse en ambos sentidos.<br>Los vértices conectados mantienen una relación mutua entre sí",
+            7: "Un grafo completo es un grafo en el que todos los vértices están unidos entre sí mediante aristas.<br>Se representa como (A = V X V), indicando que cada vértice está conectado con todos los demás.<br>Dado un grafo simple G=(V,E), su grafo complementario se denota como (G^c).<br>El grafo complementario tiene los mismos vértices que el grafo original.<br>Sus aristas son todas aquellas que le faltan al grafo (G) para convertirse en un grafo completo.",
+            8: "Un grafo regular es un tipo de grafo en el que todos sus vértices tienen el mismo grado. El grado de un vértice representa la cantidad de aristas que están conectadas a él. Si todos los vértices tienen grado (k), el grafo recibe el nombre de grafo (k)-regular.Esto significa que cada vértice tiene exactamente el mismo número de conexiones que los demás.",
+            9: "Dado un grafo simple G=(V,E), el grafo complementario se denota como G^c.El grafo complementario conserva los mismos vértices que el grafo original.Sus aristas son todas aquellas conexiones que no existen en (G) y que hacen falta para que sea un grafo completo.Esto significa que, si dos vértices no están unidos en el grafo original, sí estarán conectados en el complementario.Los grafos complementarios se utilizan para analizar relaciones faltantes y comparar estructuras dentro de la teoría de grafos.",
+            10: "UUn grafo bipartito es un grafo cuyos vértices se pueden separar en dos conjuntos disjuntos, de manera que las aristas no pueden relacionar vértices de un mismo conjunto<br>No hay conexiones entre nodos del mismo grupo<br>Todas las aristas van de un grupo al otro<br>G = (V,E)V1 , V2 , (V1 ∪ V2 = V, V1 ∩ V2 = ∅)",
+            11: "Un grafo bipartito (o bipartido) completo es aquel Grafo bipartito en el que todos los vértices de la partición V1 están conectados a todos los vértices de la partición V2 y viceversa.<br>si |V1 | = n y |V2 | = m este grafo se denota Km,n",
+            12: "Un grafo conexo es aquel en el que todos sus nodos están conectados entre sí, ya sea de forma directa o a través de otros nodos. Esto significa que es posible llegar de un vértice a cualquier otro siguiendo algún camino dentro del grafo."
+        };
+
+        const imagenes = {
+
+            1: "imagenes/grafo simple.jpg",
+            2: "imagenes/multigrafo.png",
+            3: "imagenes/pseudografo.jpeg",
+            4: "imagenes/grafoponderado.jpeg",
+            5: "imagenes/dirigido.jpeg",
+            6: "imagenes/nodirigido.png",
+            7: "imagenes/completo.png",
+            8: "imagenes/regular.png",
+            9: "imagenes/complementarios.png",
+            10: "imagenes/bipartitos.png",
+            11: "imagenes/bc.png",
+            12: "imagenes/conexo.png"
+
+        };
+        // MOSTRAR TIPO
+        function verTipo(numero){
+
+    document.getElementById("botonesTipos").style.display = "none";
+
+    document.getElementById("detalleTipo").innerHTML = `
+
+        <div style="
+            background-color: white;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        ">
+
+            <h2 style="
+                color:#0d47a1;
+                margin-bottom:20px;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            ">
+                ${document.querySelectorAll('.tipo-btn')[numero-1].innerText}
+            </h2>
+
+            <p style="text-align:left;">
+                ${textos[numero]}
+            </p>
+            <img 
+    src="${imagenes[numero]}"
+    width="350"
+    style="
+        margin-top:20px;
+        margin-bottom:20px;
+        border-radius:15px;
+    "
+>
+
+            <button 
+    class="volver" 
+    onclick="regresar()"
+    style="
+        display:block;
+        margin:auto;
+        margin-top:20px;
+    "
+>
+    Regresar
+</button>
+
+        </div>
+
+    `;
+}
+
+        // REGRESAR
+        function regresar(){
+
+            document.getElementById("botonesTipos").style.display = "grid";
+
+            document.getElementById("detalleTipo").innerHTML = "";
+        }
+
+        // RESPUESTA CORRECTA
+        function correcta(boton){
+
+            boton.classList.add("correcta");
+            boton.innerHTML = "✔ Correcto";
+        }
+
+        // RESPUESTA INCORRECTA
+        function incorrecta(boton){
+
+            boton.classList.add("incorrecta");
+            boton.innerHTML = "✘ Incorrecto";
+        }
+        // CUESTIONARIO
+
+        function correcta(boton){
+
+            boton.classList.add("correcta");
+
+            boton.innerHTML="✔ Correcto";
+        }
+
+        function incorrecta(boton){
+
+            boton.classList.add("incorrecta");
+
+            boton.innerHTML="✘ Incorrecto";
+        }
+
+        // EJERCICIO
+
+        let respuestasCorrectas = 0;
+
+        function correctaEjercicio(boton){
+
+            if(!boton.classList.contains("correcta")){
+
+                boton.classList.add("correcta");
+
+                boton.innerHTML="✔ Correcto";
+
+                respuestasCorrectas++;
+            }
+
+            if(respuestasCorrectas == 7){
+
+                document.getElementById("solucion")
+                .style.display="block";
+            }
+        }
+
+    </script>
+     <!-- EJERCICIO -->
+
+        <div id="ejercicio" class="seccion">
+
+            <div style="
+                background-color:white;
+                max-width:900px;
+                margin:auto;
+                padding:30px;
+                border-radius:15px;
+                box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+            ">
+
+                <h1>Ejercicio de Digrafo</h1>
+
+                <p style="text-align:left;">
+
+                    Tres hermanas: Bárbara, Rosa y Susana,
+                    telefonean regularmente a su madre Gertrudis,
+                    aunque Gertrudis llama sólo a Rosa.
+
+                    <br><br>
+
+                    Susana no llama a Rosa,
+                    aunque Rosa continúa llamándola.
+
+                    <br><br>
+
+                    Bárbara y Susana se siguen llamando entre sí,
+                    al igual que Bárbara y Rosa.
+
+                </p>
+
+            </div>
+
+            <!-- PREGUNTAS -->
+
+            <<!-- PREGUNTA 1 -->
+<div class="pregunta">
+
+    <h3>
+        1. ¿Cuántos vértices debe tener el digrafo?
+    </h3>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        3
+    </button>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        4
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        5
+    </button>
+
+</div>
+
+<!-- PREGUNTA 2 -->
+<div class="pregunta">
+
+    <h3>
+        2. ¿Cuántas flechas debe tener el digrafo en total?
+    </h3>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        5
+    </button>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        9
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        12
+    </button>
+
+</div>
+
+<!-- PREGUNTA 3 -->
+<div class="pregunta">
+
+    <h3>
+        3. ¿Qué grado de salida tiene el vértice Gertrudis?
+    </h3>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        0
+    </button>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        1
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        3
+    </button>
+
+</div>
+
+<!-- PREGUNTA 4 -->
+<div class="pregunta">
+
+    <h3>
+        4. ¿Debe existir una flecha de Susana hacia Rosa?
+    </h3>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        Sí
+    </button>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        No
+    </button>
+
+</div>
+
+<!-- PREGUNTA 5 -->
+<div class="pregunta">
+
+    <h3>
+        5. ¿Debe existir una flecha de Rosa hacia Susana?
+    </h3>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        Sí
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        No
+    </button>
+
+</div>
+
+<!-- PREGUNTA 6 -->
+<div class="pregunta">
+
+    <h3>
+        6. ¿Bárbara y Rosa se llaman mutuamente?
+    </h3>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        Sí
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        No
+    </button>
+
+</div>
+
+<!-- PREGUNTA 7 -->
+<div class="pregunta">
+
+    <h3>
+        7. ¿Bárbara y Susana se llaman mutuamente?
+    </h3>
+
+    <button class="respuesta" onclick="correctaEjercicio(this)">
+        Sí
+    </button>
+
+    <button class="respuesta" onclick="incorrecta(this)">
+        No
+    </button>
+
+</div>
+
+            <!-- SOLUCION -->
+
+            <div id="solucion" style="
+                display:none;
+                background-color:white;
+                max-width:900px;
+                margin:auto;
+                margin-top:30px;
+                padding:30px;
+                border-radius:15px;
+                box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+            ">
+
+                <h2 style="color:#0d47a1;">
+                    ✔ Solución Correcta
+                </h2>
+
+                <img
+                    src="imagenes/solucion.png"
+                    width="700"
+                    style="
+                        margin-top:20px;
+                        border-radius:15px;
+                    "
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- FOOTER -->
+<footer style="background-color: #7489ee; color: #fff; text-align: center; padding: 20px; font-size: 14px; margin-top: 40px; border-top: 3px solid #007BFF;">
+  <p style="margin: 5px 0; font-weight: bold;">Universidad Autónoma de Yucatán (UADY)</p>
+  <p style="margin: 5px 0;">Facultad de Matemáticas | Ingeniería de Software</p>
+  <p style="margin: 5px 0;">Asignatura: Matemáticas Discretas</p>
+
+  
+  <hr style="border: 0; border-top: 1px solid #444; width: 50%; margin: 10px auto;">
+  
+  <p style="margin: 5px 0;"><strong>Integrantes:</strong> Melyssa Yulyana Castro Chi, Paola Camara Pool, Bilha Canche Och y Nalleli Polanco Mis</p>
+  <p style="margin: 5px 0;;">Fecha: 27 Mayo 2026</p>
+  
+  <hr style="border: 0; border-top: 1px solid #444; width: 50%; margin: 10px auto;">
+  
+  <p style="margin: 5px 0; font-size: 12px; color: #ffffff;">
+    <strong>Bibliografía y Fuentes:</strong> <br>
+    • Sesión 1. Tipos de grafos 
+  </p>
+</footer>
+
+</body>
+</html>
